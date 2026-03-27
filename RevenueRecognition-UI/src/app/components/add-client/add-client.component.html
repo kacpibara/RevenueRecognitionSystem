@@ -1,0 +1,46 @@
+<div class="modal fade" id="addClientModal" tabindex="-1" aria-labelledby="addClientModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-content" id="addClientModalLabel">Nowy Klient Indywidualny</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" id="closeAddClientModalBtn" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="onAdd()">
+          
+          <div class="row mb-3">
+            <div class="col">
+              <label class="form-label">Imię*</label>
+              <input type="text" [(ngModel)]="client.firstName" name="firstName" class="form-control form-control-sm" required>
+            </div>
+            <div class="col">
+              <label class="form-label">Nazwisko*</label>
+              <input type="text" [(ngModel)]="client.lastName" name="lastName" class="form-control form-control-sm" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">PESEL* (11 cyfr)</label>
+            <input type="text" [(ngModel)]="client.pesel" name="pesel" class="form-control form-control-sm" minlength="11" maxlength="11" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email*</label>
+            <input type="email" [(ngModel)]="client.email" name="email" class="form-control form-control-sm" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Numer Telefonu</label>
+            <input type="text" [(ngModel)]="client.phoneNumber" name="phoneNumber" class="form-control form-control-sm">
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-success btn-sm">Dodaj Klienta</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

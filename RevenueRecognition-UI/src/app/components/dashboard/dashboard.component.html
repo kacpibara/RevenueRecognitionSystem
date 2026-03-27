@@ -1,0 +1,140 @@
+<app-add-client (clientAdded)="loadClients()"></app-add-client>
+<app-add-company-client (clientAdded)="loadCompanyClients()"></app-add-company-client>
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">Revenue System</span>
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">Wyloguj</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <app-revenue></app-revenue>
+  <div class="d-flex justify-content-between mb-3">
+    <h2>Lista Klientów Indywidualnych</h2>
+    <button class="btn btn-success btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#addClientModal">
+      + Dodaj Klienta
+    </button>
+  </div>
+
+  <table class="table table-striped border shadow-sm">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Imię i Nazwisko</th>
+        <th>PESEL</th>
+        <th>Email</th>
+        <th>Telefon</th>
+        <th>Akcje</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      @for (client of clients; track client.id+1) {
+        <tr>
+          <td>{{ client.id }}</td>
+          <td>{{ client.firstName }} {{ client.lastName }}</td>
+          <td>{{ client.pesel }}</td>
+          <td>{{ client.email }}</td>
+          <td>{{ client.phoneNumber }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-2">Edytuj</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteClient(client.id)">Usuń</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="text-center text-muted py-4">
+            Brak klientów w bazie. Kliknij "+ Dodaj Klienta", aby kogoś dodać.
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+
+  <hr class="my-5">
+
+<div class="d-flex justify-content-between mb-3">
+  <h2>Lista Klientów Firmowych</h2>
+  <button class="btn btn-warning btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
+    + Dodaj Firmę
+  </button>
+</div>
+
+<table class="table table-striped border shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th><th>Nazwa Firmy</th><th>KRS</th><th>Email</th><th>Telefon</th><th>Akcje</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (company of companyClients; track company.id) {
+      <tr>
+        <td>{{ company.id }}</td>
+        <td>{{ company.companyName }}</td>
+        <td>{{ company.krs }}</td>
+        <td>{{ company.email }}</td>
+        <td>{{ company.phoneNumber }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteCompanyClient(company.id)">Usuń</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6" class="text-center text-muted">Brak firm w bazie.</td></tr>
+    }
+  </tbody>
+</table>
+
+<app-add-contract></app-add-contract>
+
+<hr class="my-5">
+
+<div class="d-flex justify-content-between mb-3">
+  <h2>Lista Wygenerowanych Umów</h2>
+</div>
+
+<table class="table table-striped table-hover border shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>ID Umowy</th>
+      <th>ID Klienta</th>
+      <th>Oprogramowanie</th>
+      <th>Data Zakończenia</th>
+      <th>Cena Końcowa</th>
+      <th>Status</th>
+      <th>Akcje</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (contract of contracts; track contract.id) {
+      <tr>
+        <td>#{{ contract.id }}</td>
+        <td>{{ contract.clientId }}</td>
+        <td><strong>{{ contract.softwareName }}</strong></td>
+        <td>{{ contract.endDate | date:'shortDate' }}</td>
+        <td class="text-primary fw-bold">{{ contract.finalPrice }} PLN</td>
+        <td>
+          @if (contract.isPaid) {
+            <span class="badge bg-success">Opłacona i Podpisana</span>
+          } @else {
+            <span class="badge bg-warning text-dark">Oczekuje na wpłatę</span>
+          }
+        </td>
+        <td>
+          @if (!contract.isPaid) {
+            <button class="btn btn-sm btn-success" (click)="payContract(contract.id, contract.finalPrice)">
+              Opłać
+            </button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7" class="text-center text-muted">Brak umów w systemie.</td></tr>
+    }
+  </tbody>
+</table>
+
+</div>
+
+

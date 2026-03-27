@@ -1,0 +1,37 @@
+<hr class="my-5">
+
+<div class="d-flex justify-content-between mb-4">
+  <h2>Podsumowanie Przychodów (Zaksięgowane)</h2>
+  <button class="btn btn-outline-primary btn-sm shadow-sm" (click)="fetchRevenue()">
+    Odśwież Dane 🔄
+  </button>
+</div>
+
+<div class="row">
+  <div class="col-md-4 mb-3">
+    <div class="card bg-success text-white shadow h-100">
+      <div class="card-body py-5 text-center">
+        <h5 class="card-title text-uppercase opacity-75">Całkowity Przychód</h5>
+        <h1 class="display-5 fw-bold">{{ totalRevenuePln | number:'1.2-2' }} PLN</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card bg-primary text-white shadow h-100">
+      <div class="card-body py-5 text-center">
+        <h5 class="card-title text-uppercase opacity-75">Przelicznik (EUR)</h5>
+        <h1 class="display-5 fw-bold">€ {{ totalRevenueEur | number:'1.2-2' }}</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card bg-info text-white shadow h-100">
+      <div class="card-body py-5 text-center">
+        <h5 class="card-title text-uppercase opacity-75">Przelicznik (USD)</h5>
+        <h1 class="display-5 fw-bold">$ {{ totalRevenueUsd | number:'1.2-2' }}</h1>
+      </div>
+    </div>
+  </div>
+</div>

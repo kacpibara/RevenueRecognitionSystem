@@ -1,0 +1,31 @@
+<div class="modal fade" id="addCompanyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nowy Klient Firmowy</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" id="closeAddCompanyBtn"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="onAdd()">
+          <div class="mb-3">
+            <label>Nazwa Firmy*</label>
+            <input type="text" [(ngModel)]="company.companyName" name="companyName" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>KRS* (10 cyfr)</label>
+            <input type="text" [(ngModel)]="company.krs" name="krs" class="form-control" minlength="10" maxlength="10" required>
+          </div>
+          <div class="mb-3">
+            <label>Email*</label>
+            <input type="email" [(ngModel)]="company.email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Telefon</label>
+            <input type="text" [(ngModel)]="company.phoneNumber" name="phoneNumber" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-success w-100">Dodaj Firmę</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

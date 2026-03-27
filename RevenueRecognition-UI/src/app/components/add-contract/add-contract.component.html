@@ -1,0 +1,51 @@
+<div class="card shadow-sm mt-4 border-primary">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Generowanie Nowej Umowy</h5>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="onCreateContract()">
+      
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Wybierz Klienta*</label>
+          <select class="form-select" [(ngModel)]="contract.clientId" name="clientId" required>
+            <option [ngValue]="null" disabled>--- Wybierz klienta ---</option>
+            @for (client of clients; track client.id) {
+              <option [ngValue]="client.id">{{ client.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Oprogramowanie*</label>
+          <select class="form-select" [(ngModel)]="contract.softwareId" name="softwareId" required>
+            <option [ngValue]="null" disabled>--- Wybierz system ---</option>
+            @for (software of softwares; track software.id) {
+              <option [ngValue]="software.id">{{ software.name }} - {{ software.yearlyPrice }} PLN/rok</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <label class="form-label">Data Rozpoczęcia</label>
+          <input type="date" class="form-control" [(ngModel)]="contract.start" name="start" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Data Zakończenia</label>
+          <input type="date" class="form-control" [(ngModel)]="contract.end" name="end" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Dodatkowe lata wsparcia (+1000 PLN/rok)</label>
+          <input type="number" class="form-control" [(ngModel)]="contract.updateYears" name="updateYears" min="0" max="3">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        Przelicz Zniżki i Generuj Umowę
+      </button>
+
+    </form>
+  </div>
+</div>
